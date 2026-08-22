@@ -40,7 +40,7 @@ public class StateSaverAndLoader extends PersistentState {
     public static PlayerData getPlayerState(LivingEntity player) {
         StateSaverAndLoader serverState = getServerState(player.getWorld().getServer());
 
-        // get the player by the uuid, or we don't have data yet, make a new player state
+        // get the player by the uuid, or if we don't have data yet, make a new player state
         PlayerData playerState = serverState.players.computeIfAbsent(player.getUuid(), uuid -> new PlayerData());
 
         return playerState;
