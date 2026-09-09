@@ -1,5 +1,6 @@
 package dev.lazuline;
 
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import dev.lazuline.effect.ModEffects;
 import dev.lazuline.enchantment.ModEnchantments;
 import dev.lazuline.item.ModItemGroups;
@@ -77,24 +78,16 @@ public class BloodParched implements ModInitializer {
 						context.getSource().sendMessage(Text.of("Called command with no arguments."));
 
 				return 1;
-			}).then(CommandManager.literal("becomeVampire").executes(context ->{
+			}).then(CommandManager.literal("vampire").then(CommandManager.argument("vampire", BoolArgumentType.bool())).executes(context -> {
+						boolean isVampire = BoolArgumentType.getBool(context, "vampire");
+						// add the code to check if the user is a vampire.
+						// if the user is a vampire then return "already a vampire"
+						// if not, set the user to vampire.
+						var commandUsername = context.getSource().getPlayerNames();
+						return 1;
+					})));
 
 
-				//var commandUsername = context.getSource().getPlayerNames();
-				if(context.getSource().isExecutedByPlayer()){
-					var player = context.getSource().getPlayer();
-					//StateSaverAndLoader.getPlayerState(player).isVampire
-					context.getSource().sendMessage(Text.of("placeholder."));
-					//player.addExperienceLevels(1);
-
-
-
-				} else{
-					context.getSource().sendMessage(Text.of("Error when trying to run this command."));
-				}
-
-				return 1;
-					} )));
 		});
 
 
